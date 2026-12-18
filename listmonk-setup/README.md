@@ -31,7 +31,7 @@ The cast shows this order of commands:
 ## Quick start
 
 ```bash
-cd ~/Downloads/listmonk-setup
+cd listmonk-setup
 chmod +x *.sh
 ./setup.sh --prereqs     # first time only; needs sudo for docker
 ./04-create-admin.sh admin 'YourStrongPassword'
