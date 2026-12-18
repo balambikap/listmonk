@@ -1,11 +1,12 @@
 # listmonk
 
-listmonk is a self-hosted newsletter and mailing list manager.
-See https://listmonk.app for the project.
+[![listmonk logo](https://user-images.githubusercontent.com/547147/231084896-835dba66-2dfe-497c-ba0f-787564c0819e.png)](https://listmonk.app)
 
-This repository holds a local setup for listmonk: a Docker Compose stack,
-setup scripts, a terminal recording (cast file), a PocketFlow analysis PDF,
-and a small set of extracted Go source files for study.
+listmonk is a standalone, self-hosted, newsletter and mailing list manager. It is fast, feature-rich, and packed into a single binary. It uses a PostgreSQL database as its data store.
+
+Visit [listmonk.app](https://listmonk.app) for more info. Check out the [**live demo**](https://demo.listmonk.app).
+
+This repository holds a local setup for listmonk: a Docker Compose stack, setup scripts, a terminal recording (cast file), a PocketFlow analysis PDF, and a small set of extracted Go source files for study.
 
 ## What is in this repo
 
@@ -16,13 +17,38 @@ and a small set of extracted Go source files for study.
 - `source file/` - seven Go files taken from listmonk's core package, for study.
 - `uploads/` - the folder mounted into the container for media files.
 
-## Requirements
+## Installation
 
-- A Linux, macOS, or Windows machine with Docker and Docker Compose v2.
-- The prereq script installs tools on Debian or Ubuntu (apt-get). On other systems, install git, curl, docker and the compose plugin by hand.
-- Free ports: 9000 (app) and 5432 (database, localhost only).
+### Docker
 
-## Quick start
+The latest image is available on DockerHub at [`listmonk/listmonk:latest`](https://hub.docker.com/r/listmonk/listmonk/tags?page=1&ordering=last_updated&name=latest).
+Download and use the sample [docker-compose.yml](https://github.com/knadh/listmonk/blob/master/docker-compose.yml).
+
+```shell
+# Download the compose file to the current directory.
+curl -LO https://github.com/knadh/listmonk/raw/master/docker-compose.yml
+
+# Run the services in the background.
+docker compose up -d
+```
+
+Visit `http://localhost:9000`
+
+See [installation docs](https://listmonk.app/docs/installation)
+
+__________________
+
+### Binary
+
+- Download the [latest release](https://github.com/knadh/listmonk/releases) and extract the listmonk binary.
+- `./listmonk --new-config` to generate config.toml. Edit it.
+- `./listmonk --install` to setup the Postgres DB (or `--upgrade` to upgrade an existing DB. Upgrades are idempotent and running them multiple times have no side effects).
+- Run `./listmonk` and visit `http://localhost:9000`
+
+See [installation docs](https://listmonk.app/docs/installation)
+__________________
+
+### Local setup (this repo)
 
 1. Clone the repo and enter it:
 
@@ -94,9 +120,7 @@ The output is a guide, not a script. The runnable form is in `listmonk-setup/`.
 
 ## Source files
 
-The `source file/` folder holds seven Go files taken from listmonk's core package,
-for study. It is not the full source tree. Clone https://github.com/knadh/listmonk
-for the complete code.
+The `source file/` folder holds seven Go files taken from listmonk's core package, for study. It is not the full source tree. Clone https://github.com/knadh/listmonk for the complete code.
 
 ## Troubleshooting
 
@@ -105,6 +129,10 @@ for the complete code.
 - Check the compose file without starting: `./03-start-stack.sh --check`
 - Disk space: the images need about 200 MB. Run `df -h` first.
 
+## Developers
+
+listmonk is free and open source software licensed under AGPLv3. If you are interested in contributing, refer to the [developer setup](https://listmonk.app/docs/developer-setup). The backend is written in Go and the frontend is Vue with Buefy for UI.
+
 ## License
 
-listmonk is released under the MIT license. See https://github.com/knadh/listmonk.
+listmonk is licensed under the AGPL v3 license. See https://github.com/knadh/listmonk.
