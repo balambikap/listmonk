@@ -1,0 +1,5 @@
+mkdir -p ~/listmonk && cd ~/listmonk
+curl -LO https://github.com/knadh/listmonk/raw/master/docker-compose.yml
+docker compose up -d
+LISTMONK_ADMIN_USER=admin LISTMONK_ADMIN_PASSWORD=your_strong_password docker compose up -d
+docker compose logs -f app
